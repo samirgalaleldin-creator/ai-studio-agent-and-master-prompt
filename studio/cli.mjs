@@ -9,6 +9,8 @@ const HELP = `AI Film Studio
   new <slug> [--lang en|ar] [--size 9:16|4:5|1:1|16:9]
   validate <slug>            facts, sources, assets, frame ranges
   voice <slug>               narration, shot timing, captions, sound mix
+  voice-text <slug>          the script with pauses, to paste into a voice website
+  voice-import <slug> <file> --provider "Name" [--voice "Name"] [--paid]   cut one long take into lines
   voices [--lang ar]         your ElevenLabs voices and plan
   sheet <slug>               first, middle and last frame of every shot
   preview <slug>             quick half-size film
@@ -66,10 +68,17 @@ const C = {
     W(path.join(ep.dir, 'shots.json'), ep.shots); const items = au.placeVoice(lines, ep.shots, fps), caps = au.captions(items, fps), cues = [];
     ep.shots.forEach((s, i) => { if (s.cues) for (const c of s.cues) cues.push({ type: c.type, frame: Math.round(s.start + (c.at ?? 0) * (s.end - s.start)), gain: c.gain, length: c.length, shot: s.id }); else if (i) cues.push({ type: 'whoosh', frame: s.start, shot: s.id, gain: .7 }); });
     const m = path.join(ep.dir, 'work/audio/mix.wav'); au.writeWav(m, au.mix(items, cues, at, fps, ep.studio.sound));
-    const v = au.voiceOf(ep.studio), all = Object.values(lines).flat(), kinds = [...new Set(all.map(l => l.source))], ok = au.clearance(ep.dir, v, all.filter(l => l.key).map(l => l.key));
-    W(path.join(ep.dir, 'edit.json'), { script: scriptKey(ep), fps, frames: at, seconds: at / fps, narrators: kinds, narrationCleared: !kinds.includes(v.dir) || ok.commercial, narrationLicence: kinds.includes(v.dir) ? ok.licence : 'own recording', picture: ep.shots.map(s => ({ id: s.id, start: s.start, end: s.end })), cues, captions: caps });
+    const v = au.voiceOf(ep.studio), all = Object.values(lines).flat(), kinds = [...new Set(all.map(l => l.source))], sup = au.supplied(ep.dir), given = sup && kinds.includes(sup.label), ok = given ? { commercial: sup.paid === true && kinds.every(k => k === sup.label || k === 'recorded'), licence: sup.licence } : au.clearance(ep.dir, v, all.filter(l => l.key).map(l => l.key));
+    W(path.join(ep.dir, 'edit.json'), { script: scriptKey(ep), fps, frames: at, seconds: at / fps, narrators: kinds, narrationCleared: !(given || kinds.includes(v.dir)) || ok.commercial, narrationLicence: given || kinds.includes(v.dir) ? ok.licence : 'own recording', picture: ep.shots.map(s => ({ id: s.id, start: s.start, end: s.end })), cues, captions: caps });
     W(path.join(ep.dir, 'output/captions.srt'), au.srt(caps, fps)); console.log(`${ep.shots.length} shots, ${at} frames, ${(at / fps).toFixed(2)} s. Narration: ${kinds.join(', ') || 'none'}`);
-    if (kinds.includes(v.dir) && !ok.commercial) console.log(`  note  This voice is not cleared for monetized videos: ${ok.licence}.`);
+    if ((given || kinds.includes(v.dir)) && !ok.commercial) console.log(`  note  This voice is not cleared for monetized videos: ${ok.licence}.`);
+  },
+  'voice-text'() { const ep = load(slug); console.log(ep.shots.filter(s => s.narration).map(s => au.pasteText(s)).join('\n<break time="1.5s" />\n')); },
+  'voice-import'() {
+    const ep = load(slug), file = rest[0], lines = ep.shots.filter(s => s.narration), provider = flag('provider'); if (!file || !fs.existsSync(file) || !provider) die('Use: voice-import <slug> <file> --provider "ElevenLabs" [--voice "Name"] [--paid]   Add --paid only if the creator said the plan was paid when the file was made.');
+    const tmp = path.join(ep.dir, 'work/import.wav'); fs.mkdirSync(path.dirname(tmp), { recursive: true }); ff(['-y', '-i', file, '-ac', '1', '-ar', '48000', '-c:a', 'pcm_s16le', tmp]); const w = au.readWav(tmp); fs.rmSync(tmp);
+    const parts = au.cutPauses(w.samples, w.rate, lines.length); lines.forEach((s, i) => au.writeWav(path.join(ep.dir, 'voice', `${s.id}.wav`), [parts[i]], w.rate));
+    W(path.join(ep.dir, 'voice/source.json'), { kind: 'ai', provider, voice: flag('voice') || '', paid: rest.includes('--paid'), stated: new Date().toISOString().slice(0, 10) }); console.log(`${lines.length} lines saved in episodes/${slug}/voice. Next: node studio/cli.mjs voice ${slug}`);
   },
   voices() { const p = eleven.plan(), lang = flag('lang') || 'ar'; console.log(`ElevenLabs plan: ${p.tier} (${p.status}), ${p.left} characters left${p.tier === 'free' ? '. The free plan has no commercial licence.' : ''}`); for (const v of eleven.voices(lang)) console.log(`  ${v.id}  ${v.name}  [${[v.gender, v.category, v.languages.join(' ')].filter(Boolean).join(', ')}]`); },
   async sheet() {

@@ -57,3 +57,9 @@ test('ElevenLabs lines are voiced once, and cleared only on a paid plan', async 
     assert.ok(!fs.readFileSync(path.join(dir, 'voice/elevenlabs.json'), 'utf8').includes('k1')); fs.rmSync(dir, { recursive: true });
   } } finally { for (const k of ['ELEVENLABS_BASE', 'ELEVENLABS_API_KEY', 'NO_PROXY', 'no_proxy']) keep[k] === undefined ? delete process.env[k] : process.env[k] = keep[k]; }
 });
+test('a long take is cut at its pauses, or not at all, and supplied AI voices are never called recordings', async () => {
+  const { cutPauses, pasteText, supplied } = await import('./audio.mjs'), r = 1000, tone = n => Array.from({ length: n * r }, (_, i) => Math.sin(i) * .5), hush = n => new Array(n * r).fill(0), take = Float32Array.from([...tone(2), ...hush(1.5), ...tone(1), ...hush(.4), ...tone(1), ...hush(1.5), ...tone(2)]);
+  assert.deepEqual(cutPauses(take, r, 3).map(p => Math.round(p.length / 100)), [28, 39, 28]); assert.throws(() => cutPauses(take, r, 4), /3 parts but the script has 4/);
+  assert.equal(pasteText({ narration: 'سبعة أوتاد تجريبية. يحمله؟', say: 'سَبْعَةَ أَوْتَادٍ تَجْرِيبِيَّه. يَحْمِلُهْ؟' }), 'سَبْعَةَ أَوْتَادٍ تَجْرِيبِيَّة. يَحْمِلُه؟');
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sup-')); assert.equal(supplied(d), null); fs.mkdirSync(path.join(d, 'voice')); fs.writeFileSync(path.join(d, 'voice/source.json'), JSON.stringify({ kind: 'ai', provider: 'ElevenLabs', voice: 'X', paid: false })); assert.match(supplied(d).licence, /not confirmed/); fs.rmSync(d, { recursive: true });
+});

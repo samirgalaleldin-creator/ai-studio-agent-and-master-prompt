@@ -30,6 +30,17 @@ export function voiceOf(studio) {
   const v = { ...VOICES[studio.lang], ...(studio.voice || {}) }; if (v.provider && v.provider !== 'elevenlabs') throw new Error(`studio.json: unknown voice provider "${v.provider}".`);
   return v.provider ? { ...v, dir: `elevenlabs:${v.name || v.id}`, speed: studio.voice.speed || 1, commercial: false, licence: 'ElevenLabs, plan not recorded' } : v;
 }
+// Narration files made elsewhere with an AI voice. voice/source.json says so, because voice/S01.wav alone would be taken for the creator's own recording.
+export const supplied = dir => { const f = path.join(dir, 'voice/source.json'); if (!fs.existsSync(f)) return null; const s = JSON.parse(fs.readFileSync(f, 'utf8')); return { ...s, label: `${s.provider} ${s.voice || ''} (files supplied by the creator)`.replace(/ +/g, ' '), licence: s.paid ? `${s.provider}, paid plan as stated by the creator on ${s.stated}` : `${s.provider}: the creator has not confirmed a paid plan` }; };
+// Cut points for one long take: the middle of each pause. The number of pauses must be exactly one fewer than the lines, or nothing is cut.
+export function cutPauses(samples, rate, lines, gap = .9) {
+  const w = Math.round(rate * .02), quiet = []; let from = -1; for (let i = 0; i + w <= samples.length; i += w) { let p = 0; for (let j = i; j < i + w; j++) p = Math.max(p, Math.abs(samples[j])); if (p < .012) { if (from < 0) from = i; } else { if (from > 0 && i - from >= gap * rate) quiet.push([from, i]); from = -1; } }
+  if (quiet.length !== lines - 1) throw new Error(`Found ${quiet.length + 1} parts but the script has ${lines} lines. Nothing was saved.`);
+  const at = [0, ...quiet.map(([a, b]) => (a + b) >> 1), samples.length]; return Array.from({ length: lines }, (_, i) => samples.slice(at[i], at[i + 1]));
+}
+// The spoken text in ordinary spelling: our own voice needs a written stop and ه for a final ة; a voice website reads those correctly by itself.
+const bare = t => t.replace(/[\u064B-\u0652]/g, '');
+export const pasteText = s => { const ta = new Set((s.narration.match(/[\u0621-\u0652]+/g) || []).map(bare).filter(w => w.endsWith('ة')).map(w => w.slice(0, -1) + 'ه')); return (s.say || s.narration).replace(/[\u0621-\u0652]+(?=[.،,:؟?!]|$)/g, w => { w = w.replace(/\u0652$/, ''); return ta.has(bare(w)) ? w.slice(0, -1) + 'ة' : w; }); };
 export const planFile = dir => path.join(dir, 'voice/elevenlabs.json');
 export function clearance(dir, v, keys) {
   if (!v.provider) return { commercial: v.commercial, licence: v.licence };
@@ -52,7 +63,7 @@ export function narrate(root, ep, dir, studio, shots) {
     const own = path.join(dir, 'voice', `${s.id}.wav`);
     if (!s.narration) { out[s.id] = []; continue; }
     const first = at; at += sentences(s.say || s.narration).length;
-    if (fs.existsSync(own)) { const w = readWav(own); out[s.id] = [{ text: s.narration, samples: resample(trim(w.samples, w.rate), w.rate), source: 'recorded' }]; continue; }
+    if (fs.existsSync(own)) { const w = readWav(own); out[s.id] = [{ text: s.narration, samples: resample(trim(w.samples, w.rate), w.rate), source: supplied(dir)?.label || 'recorded' }]; continue; }
     const show = sentences(s.narration), say = s.say ? sentences(s.say) : show;
     if (say.length !== show.length) throw new Error(`${s.id}: "say" and "narration" need the same number of sentences`);
     out[s.id] = show.map((text, i) => { // Unchanged sentences are reused, so editing one line does not re-voice the film.

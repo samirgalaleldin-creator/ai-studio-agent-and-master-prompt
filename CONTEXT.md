@@ -7,7 +7,7 @@ What the studio knows about its creator and work. The producer reads this first 
 - Name for approvals and credits: see CONTEXT.private.md
 - Country (decides which platform payments apply): see CONTEXT.private.md
 - Pages and handles:
-- Voice: moving to an ElevenLabs voice, by the creator's choice (2026-12-30). Voice not chosen yet. Films so far use the bundled Arabic voice
+- Voice: moving to an ElevenLabs voice, by the creator's choice (2026-12-30). The creator makes the files on the ElevenLabs website, without a key. Do not ask for the key again. Waiting for the file, the voice's name and a yes that the plan is paid. Films so far use the bundled Arabic voice
 - Hours a week for recording and reviewing:
 - Will not do or say:
 

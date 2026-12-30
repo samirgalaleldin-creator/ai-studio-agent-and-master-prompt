@@ -93,6 +93,12 @@ node studio/cli.mjs voices
 
 Tell the producer which voice you want.
 
+Without a key, make the voice on the ElevenLabs website:
+
+1. Get the script with its pauses: `node studio/cli.mjs voice-text <episode>`
+2. Paste it once. Choose the model Eleven Multilingual v2, because newer models ignore the pauses. Download one file.
+3. Give the file to the producer, with the voice's name and whether your plan is paid.
+
 ## Limits
 
 - Drawn motion graphics, still photos with camera moves, and charts. It can include clips made elsewhere but does not generate live-action footage.

@@ -1,0 +1,136 @@
+[
+  {
+    "id": "F01",
+    "claim": "Burj Khalifa is 828 m high.",
+    "values": [
+      828
+    ],
+    "source": {
+      "title": "Poulos, Tall building foundations: design methods and applications (2016)",
+      "url": "https://link.springer.com/article/10.1007/s41062-016-0010-2"
+    },
+    "quote": "Height given as 828 m.",
+    "evidence": "search-extract",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "Jeddah Tower was reported past 500 m and unfinished in December 2026, with completion aimed at 2028 (https://en.wikipedia.org/wiki/Jeddah_Tower). Check again on the day you post."
+  },
+  {
+    "id": "F02",
+    "claim": "The tower stands on a concrete raft 3.7 m thick, on bored piles 1.5 m in diameter that reach about 50 m below the raft (47.45 m long).",
+    "values": [
+      3.7,
+      1.5,
+      50,
+      47.45
+    ],
+    "source": {
+      "title": "Poulos and Bunce, Foundation Design for the Burj Dubai (2008), Paper 1.47",
+      "url": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+    },
+    "quote": "It is founded on a 3.7m thick raft supported on bored piles, 1.5 m in diameter, extending approximately 50m below the base of the raft.",
+    "page": "1 and 5",
+    "evidence": "document",
+    "checked": "2026-12-30",
+    "status": "verified"
+  },
+  {
+    "id": "F03",
+    "claim": "There are more than 190 tower piles.",
+    "values": [
+      190,
+      196
+    ],
+    "source": {
+      "title": "Poulos and Bunce, Foundation Design for the Burj Dubai (2008), Paper 1.47",
+      "url": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+    },
+    "quote": "PIGS analysis, modeling all 196 piles",
+    "page": "7",
+    "evidence": "document",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "This paper models 196. Other sources give 192 or 194, so the script says 'more than 190'."
+  },
+  {
+    "id": "F04",
+    "claim": "The ground is loose to medium dense sand over very weak to weak rock, with dense sand bands.",
+    "values": [],
+    "source": {
+      "title": "Poulos and Bunce, Foundation Design for the Burj Dubai (2008), Paper 1.47",
+      "url": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+    },
+    "quote": "Medium dense to very loose granular silty sands (Marine Deposits) are underlain by successions of very weak to weak sandstone interbedded with very weakly cemented sand, gypsiferous fine grained sandstone/siltstone and weak to moderately weak conglomerate/calcisiltite.",
+    "page": "3",
+    "evidence": "document",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "Layer depths in the drawing come from Table 1, with ground level at +2.50 m DMD."
+  },
+  {
+    "id": "F05",
+    "claim": "The piles carry load mainly by friction along their sides; the tips help only a little.",
+    "values": [],
+    "source": {
+      "title": "Poulos and Bunce, Foundation Design for the Burj Dubai (2008), Paper 1.47",
+      "url": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+    },
+    "quote": "The capacity of the piles will be derived mainly from the skin friction developed between the pile concrete and rock, although limited end bearing capacity will be provided by the very weak to weak rock at depth.",
+    "page": "15",
+    "evidence": "document",
+    "checked": "2026-12-30",
+    "status": "verified"
+  },
+  {
+    "id": "F07",
+    "claim": "Seven trial piles were load tested before the foundation was built. The three 1.5 m piles were loaded to twice the working load. None of the load tests mobilized significant end bearing.",
+    "values": [
+      7,
+      2
+    ],
+    "source": {
+      "title": "Poulos and Bunce, Foundation Design for the Burj Dubai (2008), Paper 1.47",
+      "url": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+    },
+    "quote": "None of the load tests was able to mobilize any significant end bearing resistance, because the skin friction appeared to be more than adequate to resist loads well in excess of the working load.",
+    "page": "10 and 11",
+    "evidence": "document",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "One of the seven was pushed sideways and one was pulled upward. The reaction piles may have made the results look better than they were."
+  },
+  {
+    "id": "F08",
+    "claim": "Settlement measured during construction was smaller than predicted.",
+    "values": [
+      2007
+    ],
+    "source": {
+      "title": "Poulos and Bunce, Foundation Design for the Burj Dubai (2008), Paper 1.47",
+      "url": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+    },
+    "quote": "The settlements measured during construction are consistent with, but smaller than, those predicted.",
+    "page": "14 and 15",
+    "evidence": "document",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "Measured to 18 March 2007 with about 75% of the dead load in place, against the final predicted settlement. Do not say 'after construction'."
+  },
+  {
+    "id": "F09",
+    "claim": "The raft base is about 10 m below ground.",
+    "values": [
+      10
+    ],
+    "source": {
+      "title": "Poulos and Bunce, Foundation Design for the Burj Dubai (2008), Paper 1.47",
+      "url": "https://scholarsmine.mst.edu/icchge/6icchge/session_01/14"
+    },
+    "quote": "the tower raft founded at -7.55mDMD",
+    "page": "5",
+    "evidence": "document",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "Calculated: ground level +2.50 m DMD (Table 1) minus -7.55 m DMD is 10.05 m."
+  }
+]

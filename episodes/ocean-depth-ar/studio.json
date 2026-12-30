@@ -1,0 +1,21 @@
+{
+  "title": "كم يبلغ عمق المحيط؟",
+  "lang": "ar",
+  "size": "9:16",
+  "fps": 30,
+  "targetSeconds": [
+    15,
+    40
+  ],
+  "burnCaptions": true,
+  "theme": {
+    "bg": "#062A33",
+    "ink": "#E9F7F2",
+    "accent": "#FF8A5C",
+    "grain": 0.05
+  },
+  "sound": {
+    "mood": "deep",
+    "bed": 0.5
+  }
+}

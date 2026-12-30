@@ -1,0 +1,47 @@
+[
+  {
+    "shot": "S03",
+    "frame": 590,
+    "severity": "minor",
+    "evidence": "The note under the layer names is too small to read on a phone.",
+    "owner": "motion-engineer",
+    "fix": "Enlarge it. Needs a new look approval.",
+    "status": "open"
+  },
+  {
+    "shot": "S09",
+    "frame": 2368,
+    "severity": "minor",
+    "evidence": "The note that says measured to March 2007, before full load, is too small to read on a phone.",
+    "owner": "motion-engineer",
+    "fix": "Enlarge it. Needs a new look approval.",
+    "status": "open"
+  },
+  {
+    "shot": "all",
+    "frame": null,
+    "severity": "note",
+    "evidence": "UNCHECKED: rhythm, sync and how the voice sounds. Still frames and speech recognition cannot show them.",
+    "owner": "creator",
+    "fix": "Creator approved the cut on 2026-12-30.",
+    "status": "closed"
+  },
+  {
+    "shot": "S02",
+    "frame": null,
+    "severity": "major",
+    "evidence": "output/cards-4x5/S02.png is a mid-move frame with no title or number. Film is fine.",
+    "owner": "motion-engineer",
+    "fix": "Set hero near 0.45 when the voice changes; doing it now cancels the cut approval.",
+    "status": "open"
+  },
+  {
+    "shot": "S03",
+    "frame": null,
+    "severity": "minor",
+    "evidence": "output/cards-4x5/S03.png: the title covers the sand label. Film is fine.",
+    "owner": "motion-engineer",
+    "fix": "Pick an earlier hero frame at the same time as S02.",
+    "status": "open"
+  }
+]

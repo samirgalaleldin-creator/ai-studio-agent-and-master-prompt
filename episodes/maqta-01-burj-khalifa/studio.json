@@ -1,0 +1,25 @@
+{
+  "title": "ما الذي يحمل برج خليفة؟",
+  "lang": "ar",
+  "size": "9:16",
+  "fps": 30,
+  "targetSeconds": [
+    61,
+    90
+  ],
+  "burnCaptions": true,
+  "theme": {
+    "bg": "#241710",
+    "ink": "#FFF6E6",
+    "accent": "#FF5A36",
+    "grain": 0.07,
+    "captionBg": "#1C120C"
+  },
+  "sound": {
+    "mood": "deep",
+    "bed": 0.5
+  },
+  "voice": {
+    "speed": 1.25
+  }
+}

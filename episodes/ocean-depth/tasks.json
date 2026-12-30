@@ -1,0 +1,47 @@
+{
+  "gates": {},
+  "tasks": [
+    {
+      "id": "facts",
+      "owner": "fact-researcher",
+      "status": "review",
+      "evidence": "facts.json (search extracts; pages not opened)"
+    },
+    {
+      "id": "script",
+      "owner": "story-writer",
+      "status": "review",
+      "evidence": "shots.json"
+    },
+    {
+      "id": "scenes",
+      "owner": "motion-engineer",
+      "status": "review",
+      "evidence": "review/contact-sheet.jpg"
+    },
+    {
+      "id": "continuity",
+      "owner": "continuity-reviewer",
+      "status": "review",
+      "evidence": "review/contact-sheet.jpg"
+    },
+    {
+      "id": "sound",
+      "owner": "sound-editor",
+      "status": "review",
+      "evidence": "edit.json"
+    },
+    {
+      "id": "qc",
+      "owner": "render-qc",
+      "status": "review",
+      "evidence": "output/qc.json"
+    },
+    {
+      "id": "publish",
+      "owner": "growth-publisher",
+      "status": "review",
+      "evidence": "output/POST.md"
+    }
+  ]
+}

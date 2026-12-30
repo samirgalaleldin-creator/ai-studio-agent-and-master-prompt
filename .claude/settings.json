@@ -1,0 +1,27 @@
+{
+  "agent": "studio-producer",
+  "permissions": {
+    "allow": [
+      "Bash(node studio/cli.mjs status:*)",
+      "Bash(node studio/cli.mjs validate:*)",
+      "Bash(node studio/cli.mjs task:*)",
+      "Bash(node studio/cli.mjs sheet:*)",
+      "Bash(node studio/cli.mjs preview:*)",
+      "Bash(node studio/cli.mjs qc:*)",
+      "Bash(node studio/cli.mjs teardown:*)",
+      "Bash(node studio/cli.mjs skills)"
+    ],
+    "ask": [
+      "Bash(node studio/cli.mjs approve:*)",
+      "Bash(node studio/cli.mjs skills install:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash|Write|Edit",
+        "hooks": [{ "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\"" }]
+      }
+    ]
+  }
+}

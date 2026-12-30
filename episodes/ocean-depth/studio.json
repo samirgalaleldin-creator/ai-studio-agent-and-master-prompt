@@ -1,0 +1,10 @@
+{
+  "title": "How deep does the ocean go?",
+  "lang": "en",
+  "size": "9:16",
+  "fps": 30,
+  "targetSeconds": [35, 75],
+  "burnCaptions": true,
+  "theme": { "bg": "#02060D", "ink": "#EAF6F4", "accent": "#FFC93C", "grain": 0.06, "captionBg": "#02060D", "captionInk": "#FFFFFF" },
+  "sound": { "mood": "deep", "bed": 0.55 }
+}

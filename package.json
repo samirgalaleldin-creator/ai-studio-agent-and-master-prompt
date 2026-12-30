@@ -1,0 +1,21 @@
+{
+  "name": "ai-film-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code film studio: sourced facts to finished vertical video",
+  "bin": {
+    "studio": "studio/cli.mjs"
+  },
+  "scripts": {
+    "studio": "node studio/cli.mjs",
+    "test": "node --test studio/studio.test.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "sherpa-onnx-node": "1.13.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

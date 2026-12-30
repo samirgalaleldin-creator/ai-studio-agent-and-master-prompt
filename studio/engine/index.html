@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>Studio renderer</title>
+<style>
+@font-face{font-family:Archivo;src:url(/studio/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:'Readex Pro';src:url(/studio/fonts/readex-pro-latin-wght-normal.woff2);font-weight:160 700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Readex Pro';src:url(/studio/fonts/readex-pro-arabic-wght-normal.woff2);font-weight:160 700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+body{margin:0;background:#111}canvas{display:block}
+</style><canvas id="c"></canvas>
+<script type="module">
+import * as templates from './templates.js';
+import { font, wrap, safe, isArabic, rgba, grain } from './lib.js';
+const canvas = document.getElementById('c'), ctx = canvas.getContext('2d', { alpha: false });
+let S;
+window.init = async (data) => {
+  S = data; canvas.width = S.W * S.scale; canvas.height = S.H * S.scale;
+  await Promise.all([...document.fonts].map(f => f.load()));
+  S.images = {};
+  for (const a of Object.values(S.assets)) if (a.type === 'image') {
+    const im = new Image(); im.src = `/episodes/${S.slug}/${a.path}`; await im.decode(); S.images[a.id] = im;
+  }
+  S.mods = {};
+  for (const s of S.shots) if (s.module) S.mods[s.module] ??= await import(`/episodes/${S.slug}/${s.module}`);
+};
+function caption(frame) {
+  const c = S.captions.find(c => frame >= c.start && frame <= c.end); if (!c || S.captionsOff) return;
+  const s = safe(S.W, S.H), px = S.H / S.W > 1.6 ? 58 : 46, y = S.H / S.W > 1.6 ? S.H - 430 : S.H - 90;
+  font(ctx, px, { weight: 650, body: true, text: c.text }); ctx.textAlign = 'center';
+  const ls = wrap(ctx, c.text, s.r - s.l - 60), x = (s.l + s.r) / 2, lh = px * 1.28;
+  const w = Math.max(...ls.map(l => ctx.measureText(l).width)) + 56, top = y - (ls.length - 1) * lh - px * 1.12;
+  ctx.fillStyle = rgba(S.theme.captionBg || '#000000', .78); ctx.beginPath(); ctx.roundRect(x - w / 2, top, w, ls.length * lh + px * .28, 14); ctx.fill();
+  ctx.fillStyle = S.theme.captionInk || '#ffffff'; ls.forEach((l, i) => ctx.fillText(l, x, y - (ls.length - 1 - i) * lh));
+}
+// Load the one still a clip shot needs before drawing, because drawing itself cannot wait.
+async function prep(frame) {
+  const shot = S.shots.find(s => frame >= s.start && frame <= s.end), a = S.assets[shot?.props?.asset]; if (a?.type !== 'video') return;
+  const n = Math.min(a.count, frame - shot.start + 1 + Math.round((shot.props.offset || 0) * S.fps)), im = new Image(); im.src = `/episodes/${S.slug}/${a.dir}/${String(n).padStart(5, '0')}.jpg`; await im.decode(); S.images[a.id] = im;
+}
+window.draw = (frame) => {
+  const shot = S.shots.find(s => frame >= s.start && frame <= s.end); if (!shot) throw new Error('No shot covers frame ' + frame);
+  ctx.reset(); ctx.setTransform(S.scale, 0, 0, S.scale, 0, 0); ctx.textBaseline = 'alphabetic';
+  const rtl = S.lang === 'ar'; ctx.direction = rtl ? 'rtl' : 'ltr'; ctx.textAlign = rtl ? 'right' : 'left';
+  const local = frame - shot.start;
+  const c = { W: S.W, H: S.H, fps: S.fps, frame, local, frames: shot.end - shot.start + 1, t: local / S.fps, dur: (shot.end - shot.start + 1) / S.fps,
+    T: frame / S.fps, props: shot.props || {}, shot, shots: S.shots, theme: S.theme, images: S.images, assets: S.assets, rtl, still: !!S.still };
+  const fn = shot.module ? S.mods[shot.module].draw : templates[shot.template];
+  if (!fn) throw new Error(`${shot.id}: unknown template "${shot.template}"`);
+  ctx.save(); fn(ctx, c); ctx.restore(); grain(ctx, S.W, S.H, frame, S.theme.grain ?? .05); ctx.save(); ctx.direction = rtl ? 'rtl' : 'ltr'; caption(frame); ctx.restore();
+};
+window.grab = async (frame, type = 'image/jpeg') => {
+  await prep(frame); draw(frame); const b = await new Promise(r => canvas.toBlob(r, type, .95));
+  const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s);
+};
+window.ready = true;
+</script>

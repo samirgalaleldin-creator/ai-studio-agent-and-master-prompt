@@ -1,0 +1,19 @@
+node_modules/
+voices/
+episodes/*/work/frames*/
+episodes/*/work/audio/
+library/
+episodes/*/work/clips/
+# Other people's words and footage: evidence stays on this computer.
+teardowns/*/evidence/
+teardowns/*/work/
+# Made again by the studio: sheet, preview, render, cards, pack.
+episodes/*/output/
+episodes/*/review/
+episodes/*/work/
+# Private: never publish.
+CONTEXT.private.md
+.env*
+*.key
+*.pem
+.claude/settings.local.json

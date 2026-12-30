@@ -1,0 +1,91 @@
+{
+  "script": "3cab93b6a9d5",
+  "fps": 30,
+  "frames": 508,
+  "seconds": 16.933333333333334,
+  "narrators": [
+    "vits-piper-ar_JO-kareem-medium"
+  ],
+  "narrationCleared": false,
+  "narrationLicence": "unclear: see its MODEL_CARD",
+  "picture": [
+    {
+      "id": "S01",
+      "start": 0,
+      "end": 101
+    },
+    {
+      "id": "S02",
+      "start": 102,
+      "end": 297
+    },
+    {
+      "id": "S03",
+      "start": 298,
+      "end": 447
+    },
+    {
+      "id": "S04",
+      "start": 448,
+      "end": 507
+    }
+  ],
+  "cues": [
+    {
+      "type": "whoosh",
+      "frame": 102,
+      "shot": "S02",
+      "gain": 0.7
+    },
+    {
+      "type": "whoosh",
+      "frame": 298,
+      "shot": "S03",
+      "gain": 0.7
+    },
+    {
+      "type": "whoosh",
+      "frame": 448,
+      "shot": "S04",
+      "gain": 0.7
+    }
+  ],
+  "captions": [
+    {
+      "text": "كم يبلغ عمق المحيط حقًا؟",
+      "shot": "S01",
+      "start": 6,
+      "end": 94
+    },
+    {
+      "text": "أعمق نقطة معروفة تقع على",
+      "shot": "S02",
+      "start": 108,
+      "end": 213
+    },
+    {
+      "text": "عمق 10,935 مترًا.",
+      "shot": "S02",
+      "start": 214,
+      "end": 291
+    },
+    {
+      "text": "لو وضعنا جبل إيفرست هناك،",
+      "shot": "S03",
+      "start": 304,
+      "end": 376
+    },
+    {
+      "text": "لبقيت قمته تحت الماء.",
+      "shot": "S03",
+      "start": 377,
+      "end": 441
+    },
+    {
+      "text": "تابعنا لنغوص أعمق.",
+      "shot": "S04",
+      "start": 454,
+      "end": 500
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "gates": {},
+  "tasks": [
+    {
+      "id": "facts",
+      "owner": "fact-researcher",
+      "status": "queued",
+      "evidence": null
+    },
+    {
+      "id": "script",
+      "owner": "story-writer",
+      "status": "queued",
+      "evidence": null
+    },
+    {
+      "id": "scenes",
+      "owner": "motion-engineer",
+      "status": "queued",
+      "evidence": null
+    },
+    {
+      "id": "continuity",
+      "owner": "continuity-reviewer",
+      "status": "queued",
+      "evidence": null
+    },
+    {
+      "id": "sound",
+      "owner": "sound-editor",
+      "status": "queued",
+      "evidence": null
+    },
+    {
+      "id": "qc",
+      "owner": "render-qc",
+      "status": "queued",
+      "evidence": null
+    },
+    {
+      "id": "publish",
+      "owner": "growth-publisher",
+      "status": "queued",
+      "evidence": null
+    }
+  ]
+}

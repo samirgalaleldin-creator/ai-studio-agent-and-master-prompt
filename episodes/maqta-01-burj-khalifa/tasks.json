@@ -1,0 +1,63 @@
+{
+  "gates": {
+    "script": {
+      "by": "Channel owner, in chat",
+      "at": "2026-12-30T06:25:46.663Z",
+      "version": "f28efc3c27a4"
+    },
+    "look": {
+      "by": "Channel owner, in chat",
+      "at": "2026-12-30T06:27:13.210Z",
+      "version": "f1e663411269"
+    },
+    "cut": {
+      "by": "Channel owner, in chat",
+      "at": "2026-12-30T07:51:23.719Z",
+      "version": "f9f063742fd9"
+    }
+  },
+  "tasks": [
+    {
+      "id": "facts",
+      "owner": "fact-researcher",
+      "status": "review",
+      "evidence": "facts.json, checked against the uploaded paper"
+    },
+    {
+      "id": "script",
+      "owner": "story-writer",
+      "status": "approved",
+      "evidence": "approved by the channel owner in chat, including the three changed lines"
+    },
+    {
+      "id": "scenes",
+      "owner": "motion-engineer",
+      "status": "approved",
+      "evidence": "review/preview.mp4, look approved by the channel owner in chat"
+    },
+    {
+      "id": "continuity",
+      "owner": "continuity-reviewer",
+      "status": "review",
+      "evidence": "continuity.json: two minor text-size notes open; rhythm and sync UNCHECKED"
+    },
+    {
+      "id": "sound",
+      "owner": "sound-editor",
+      "status": "review",
+      "evidence": "bundled Arabic voice, chosen by the creator; no licence for paid use"
+    },
+    {
+      "id": "qc",
+      "owner": "render-qc",
+      "status": "blocked",
+      "evidence": "output/qc.json: every measurement passes; narration has no licence for paid use"
+    },
+    {
+      "id": "publish",
+      "owner": "growth-publisher",
+      "status": "blocked",
+      "evidence": "output/POST.md on hold"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "T01",
+    "finding": "The series promise, rules, first ten subjects and questions fit on one page. Once the films are public, anyone can work them out.",
+    "label": "SEEN",
+    "source": "series/maqta.md"
+  },
+  {
+    "id": "T02",
+    "finding": "The Burj Khalifa drawing is one custom scene, drawn to scale from two published engineering papers. A rival could open the same papers.",
+    "label": "SEEN",
+    "source": "episodes/maqta-01-burj-khalifa/facts.json"
+  },
+  {
+    "id": "T03",
+    "finding": "Episode 1 is narrated by the bundled voice, which any rival can also use.",
+    "label": "SEEN",
+    "source": "episodes/maqta-01-burj-khalifa/edit.json"
+  },
+  {
+    "id": "T04",
+    "finding": "Nothing has been posted, so there are no followers, comments or results.",
+    "label": "SEEN",
+    "source": "CONTEXT.md"
+  },
+  {
+    "id": "T05",
+    "finding": "A named voice and a visible source list would make Arabic viewers trust مقطع over a copy.",
+    "label": "INFERRED",
+    "source": "series/maqta.md",
+    "next": "After five episodes, compare finish rate and saves on films with and without the sources shown on screen. Count comments that mention sources."
+  },
+  {
+    "id": "T06",
+    "finding": "An engineer or museum would check a drawing before release if asked and credited.",
+    "label": "INFERRED",
+    "source": "series/maqta.md",
+    "next": "Ask three people about episode 2 before scripting it. One yes is enough to start."
+  },
+  {
+    "id": "T07",
+    "finding": "What the creator knows or can reach that others cannot: a trade, a site, an archive, a family story.",
+    "label": "UNKNOWN",
+    "next": "Ask the creator. Until then, plan as if there is nothing."
+  }
+]

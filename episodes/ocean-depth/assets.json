@@ -1,0 +1,4 @@
+[
+  { "id": "dive-scene", "type": "code", "path": "scenes/dive.js", "origin": "code", "licence": "original drawing, made for this episode", "commercial": true },
+  { "id": "score", "type": "code", "origin": "code", "licence": "original procedural sound from studio/audio.mjs", "commercial": true }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "F01",
+    "claim": "Challenger Deep, the deepest known point, is about 10,935 m deep. The average ocean depth is about 3,682 m.",
+    "values": [
+      10935,
+      3682
+    ],
+    "source": {
+      "title": "NOAA Ocean Exploration, How deep is the ocean?",
+      "url": "https://oceanexplorer.noaa.gov/facts/ocean-depth.html"
+    },
+    "quote": "Average depth about 3,682 meters (12,080 feet); Challenger Deep about 10,935 meters (35,876 feet).",
+    "evidence": "search-extract",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "Published estimates differ. A 2021 study gives 10,935 m, plus or minus 6 m; UNESCO cites 11,034 m."
+  },
+  {
+    "id": "F04",
+    "claim": "The Titanic wreck lies at about 3,800 m.",
+    "values": [
+      3800
+    ],
+    "source": {
+      "title": "NOAA Ocean Exploration, Titanic 2003 expedition",
+      "url": "https://oceanexplorer.noaa.gov/?p=13754"
+    },
+    "quote": "3,800 meters (12,467 feet)",
+    "evidence": "search-extract",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "NOAA's 2004 expedition gives 3,840 m, so the script says 'about'."
+  },
+  {
+    "id": "F05",
+    "claim": "Everest is 8,848.86 m high. 10,935 minus 8,849 leaves about 2,086 m, so roughly 2 km.",
+    "values": [
+      8848.86,
+      8849,
+      2,
+      2020
+    ],
+    "source": {
+      "title": "Al Jazeera, Nepal and China announce revised Everest height",
+      "url": "https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres"
+    },
+    "quote": "The new official height is 8,848.86 meters (29,032 feet).",
+    "evidence": "search-extract",
+    "checked": "2026-12-30",
+    "status": "verified"
+  },
+  {
+    "id": "F06",
+    "claim": "A snailfish filmed at 8,336 m in the Izu-Ogasawara Trench is the deepest fish ever filmed.",
+    "values": [
+      8336
+    ],
+    "source": {
+      "title": "Natural History Museum, Deepest ever fish filmed at a depth of 8,336 metres",
+      "url": "https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html"
+    },
+    "quote": "Snailfish filmed at 8,336 metres in the Izu-Ogasawara Trench, announced April 2023.",
+    "evidence": "search-extract",
+    "checked": "2026-12-30",
+    "status": "verified",
+    "note": "Records can change. Check again before posting."
+  }
+]
